@@ -1,11 +1,15 @@
 import express from "express";
 import dotenv from "dotenv";
+
 import notesRoutes from "./routes/notesRoutes.js";
+import { connectDb } from "./config/db.js";
 
 dotenv.config();
 
 const app = express();
 const PORT = process.env.PORT || 5001;
+
+connectDb();
 
 app.use("/api/notes", notesRoutes);
 
