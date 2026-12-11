@@ -62,48 +62,50 @@ const NoteDetailPage = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-base-200 flex items-center justify-center">
-        <LoaderIcon className="animate-spin size-10" />
+      <div className="flex min-h-screen items-center justify-center text-primary">
+        <LoaderIcon className="size-10 animate-spin" />
       </div>
     );
   }
 
   return (
-    <div>
-      <div>
+    <div className="min-h-screen px-4 py-8 sm:px-6 sm:py-12">
+      <div className="mx-auto max-w-3xl">
         <div>
-          <div className="flex items-center justify-between mb-6">
-            <Link to="/" className="btn btn-ghost">
-              <ArrowLeftIcon className="h-5 w-5" />
+          <div className="mb-8 flex items-center justify-between gap-3">
+            <Link to="/" className="btn btn-ghost gap-2 rounded-xl text-base-content/70 hover:text-base-content">
+              <ArrowLeftIcon className="size-4" />
               Back to Notes
             </Link>
             <button
               onClick={handleDelete}
-              className="btn btn-error btn-outline"
+              className="btn btn-error btn-outline rounded-xl"
             >
-              <Trash2Icon className="h-5 w-5" />
+                  <Trash2Icon className="h-5 w-5" />
               Delete Note
             </button>
           </div>
-          <div>
-            <div>
-              <div>
-                <label>
-                  <span>Title</span>
+          <div className="note-editor rounded-3xl border border-white/8 p-6 sm:p-10">
+            <div className="space-y-6">
+              <div className="space-y-2">
+                <label className="label py-0">
+                  <span className="label-text text-sm font-semibold text-base-content/75">Title</span>
                 </label>
                 <input
                   type="text"
+                  className="note-field input input-bordered h-13 w-full rounded-xl border-white/10 text-base-content placeholder:text-base-content/30 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
                   placeholder="Note Title"
                   value={note.title}
                   onChange={(e) => setNote({ ...note, title: e.target.value })}
                 />
               </div>
-              <div>
-                <label>
-                  <span>Content</span>
+              <div className="space-y-2">
+                <label className="label py-0">
+                  <span className="label-text text-sm font-semibold text-base-content/75">Content</span>
                 </label>
                 <textarea
                   type="text"
+                  className="note-field textarea textarea-bordered min-h-80 w-full resize-y rounded-xl border-white/10 text-base leading-7 text-base-content placeholder:text-base-content/30 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
                   placeholder="Write your note here..."
                   value={note.content}
                   onChange={(e) =>
@@ -111,8 +113,8 @@ const NoteDetailPage = () => {
                   }
                 />
               </div>
-              <div>
-                <button disabled={saving} onClick={handleSave}>
+              <div className="flex justify-end border-t border-white/8 pt-5">
+                <button disabled={saving} onClick={handleSave} className="btn btn-primary min-w-40 rounded-xl px-6 font-semibold shadow-lg shadow-primary/15 transition-transform hover:-translate-y-0.5">
                   {saving ? "Saving..." : "Save Changes"}
                 </button>
               </div>

@@ -32,14 +32,14 @@ const HomePage = () => {
   }, []);
 
   return (
-    <div className="min-h-screen">
+    <div className="min-h-screen text-base-content">
       <NavBar />
       {notes.length === 0 && !isRateLimited && <NotesNotFound />}
       {isRateLimited && <RateLimitedUI />}
-      <div>
-        {loading && <div>Loading notes...</div>}
+      <div className="mx-auto max-w-6xl px-4 pb-16 pt-8 sm:px-6 sm:pt-12 lg:px-8">
+        {loading && <div className="py-20 text-center text-sm font-medium tracking-wide text-base-content/60">Loading notes...</div>}
         {notes.length > 0 && !isRateLimited && (
-          <div>
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {notes.map((note) => (
               <NoteCard key={note._id} note={note} setNotes={setNotes} />
             ))}
