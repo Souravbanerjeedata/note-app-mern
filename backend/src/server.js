@@ -13,6 +13,9 @@ const app = express();
 const PORT = process.env.PORT || 5001;
 const __dirname = path.resolve();
 
+// Vercel sets X-Forwarded-For to the public client IP before invoking the app.
+app.set("trust proxy", true);
+
 if (process.env.NODE_ENV !== "production") {
   app.use(
     cors({
