@@ -73,7 +73,10 @@ const NoteDetailPage = () => {
       <div className="mx-auto max-w-3xl">
         <div>
           <div className="mb-8 flex items-center justify-between gap-3">
-            <Link to="/" className="btn btn-ghost gap-2 rounded-xl text-base-content/70 hover:text-base-content">
+            <Link
+              to="/"
+              className="btn btn-ghost gap-2 rounded-xl text-base-content/70 hover:text-base-content"
+            >
               <ArrowLeftIcon className="size-4" />
               Back to Notes
             </Link>
@@ -81,7 +84,7 @@ const NoteDetailPage = () => {
               onClick={handleDelete}
               className="btn btn-error btn-outline rounded-xl"
             >
-                  <Trash2Icon className="h-5 w-5" />
+              <Trash2Icon className="h-5 w-5" />
               Delete Note
             </button>
           </div>
@@ -89,7 +92,9 @@ const NoteDetailPage = () => {
             <div className="space-y-6">
               <div className="space-y-2">
                 <label className="label py-0">
-                  <span className="label-text text-sm font-semibold text-base-content/75">Title</span>
+                  <span className="label-text text-sm font-semibold text-base-content/75">
+                    Title
+                  </span>
                 </label>
                 <input
                   type="text"
@@ -101,7 +106,9 @@ const NoteDetailPage = () => {
               </div>
               <div className="space-y-2">
                 <label className="label py-0">
-                  <span className="label-text text-sm font-semibold text-base-content/75">Content</span>
+                  <span className="label-text text-sm font-semibold text-base-content/75">
+                    Content
+                  </span>
                 </label>
                 <textarea
                   type="text"
@@ -114,7 +121,11 @@ const NoteDetailPage = () => {
                 />
               </div>
               <div className="flex justify-end border-t border-white/8 pt-5">
-                <button disabled={saving} onClick={handleSave} className="btn btn-primary min-w-40 rounded-xl px-6 font-semibold shadow-lg shadow-primary/15 transition-transform hover:-translate-y-0.5">
+                <button
+                  disabled={saving}
+                  onClick={handleSave}
+                  className="btn btn-primary min-w-40 rounded-xl px-6 font-semibold shadow-lg shadow-primary/15 transition-transform hover:-translate-y-0.5"
+                >
                   {saving ? "Saving..." : "Save Changes"}
                 </button>
               </div>
