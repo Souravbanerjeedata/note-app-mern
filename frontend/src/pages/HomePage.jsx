@@ -4,6 +4,7 @@ import RateLimitedUI from "../components/RateLimitedUI";
 import toast from "react-hot-toast";
 import NoteCard from "../components/NoteCard";
 import api from "../lib/axios";
+import NotesNotFound from "../components/NotesNotFound";
 
 const HomePage = () => {
   const [isRateLimited, setIsRateLimited] = useState(false);
@@ -33,13 +34,14 @@ const HomePage = () => {
   return (
     <div className="min-h-screen">
       <NavBar />
+      {notes.length === 0 && !isRateLimited && <NotesNotFound />}
       {isRateLimited && <RateLimitedUI />}
       <div>
         {loading && <div>Loading notes...</div>}
         {notes.length > 0 && !isRateLimited && (
           <div>
             {notes.map((note) => (
-              <NoteCard key={note._id} note={note} />
+              <NoteCard key={note._id} note={note} setNotes={setNotes} />
             ))}
           </div>
         )}
